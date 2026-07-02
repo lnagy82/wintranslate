@@ -1,42 +1,43 @@
 # WinTranslate
 
-Windows-os tálcaikon-alkalmazás, ami egy globális gyorsbillentyűvel lefordítja a bármelyik
-programban éppen kijelölt szöveget, és a fordítást a kurzor mellett megjeleníti, illetve
-automatikusan a vágólapra teszi.
+A Windows tray-icon app that translates whatever text is currently selected in any
+application via a global hotkey, showing the translation in a popup near the cursor and
+copying it to the clipboard automatically.
 
-## Használat
+## Usage
 
-1. Jelölj ki szöveget bármelyik alkalmazásban.
-2. Nyomd meg a **Ctrl+Shift+T** gyorsbillentyűt.
-3. A kijelölt szöveg automatikusan lefordítva megjelenik egy kis felugró ablakban a kurzor
-   mellett, és a fordítás egyből a vágólapra kerül.
-4. A felugró ablakban:
-   - **Enter**: beilleszti a fordítást a korábban fókuszban lévő ablakba (ha a "Enter
-     beilleszti a fordítást" beállítás be van kapcsolva).
-   - **Ctrl+C**: újra a vágólapra másolja a fordítást.
-   - **Esc** vagy fókuszvesztés: bezárja az ablakot.
+1. Select text in any application.
+2. Press **Ctrl+Shift+T**.
+3. The selected text is translated and shown in a small popup near the cursor, and the
+   translation is immediately copied to the clipboard.
+4. In the popup:
+   - **Enter**: pastes the translation into the previously focused window (if the
+     "Enter pastes the translation into the focused app" setting is enabled).
+   - **Ctrl+C**: copies the translation to the clipboard again.
+   - **Esc** or losing focus: closes the popup.
 
-A fordítás iránya automatikus: az alkalmazás mindig angolra fordít, és ha a felismert
-forrásnyelv már angol volt, akkor újrafordítja magyarra.
+Translation direction is automatic: the app always translates towards English, and if
+the detected source language turns out to already be English, it re-translates towards
+Hungarian instead.
 
-## Beállítások
+## Settings
 
-A tálcaikonra kattintva elérhető Beállítások ablakban állítható:
+Available from the tray icon's Settings window:
 
-- **Fordítómotor**: Google (ingyenes, nem hivatalos végpont) vagy DeepL (API kulcs
-  szükséges hozzá).
-- **DeepL API kulcs**.
-- **Felület nyelve**: magyar / angol.
-- **Enter beilleszti a fordítást a fókuszált programba**.
-- **Teszt fordítás** gomb: a mentés nélkül, az aktuális beállításokkal azonnal
-  kipróbálja, hogy a fordító backend elérhető-e.
+- **Translation backend**: Google (free, unofficial endpoint) or DeepL (requires an API
+  key).
+- **DeepL API key**.
+- **UI language**: Hungarian / English.
+- **Enter pastes the translation into the focused app**.
+- **Test translation** button: immediately tries the currently configured (unsaved)
+  backend/key to confirm it's reachable.
 
-A beállítások itt tárolódnak: `%APPDATA%\WinTranslate\settings.json`.
+Settings are stored at `%APPDATA%\WinTranslate\settings.json`.
 
-## Naplózás
+## Logging
 
-Diagnosztikai célból az alkalmazás fájlba naplózza a gyorsbillentyű-lenyomásokat, a
-vágólap-elkapási kísérleteket és a fordítási hívásokat:
+For diagnostics, the app logs hotkey presses, clipboard capture attempts, and
+translation calls to:
 
 `%LOCALAPPDATA%\WinTranslate\wintranslate.log`
 
@@ -46,17 +47,18 @@ vágólap-elkapási kísérleteket és a fordítási hívásokat:
 dotnet build src/WinTranslate/WinTranslate.csproj
 ```
 
-## Release csomagolás
+## Release packaging
 
-Self-contained, egyfájlos, futtatható .exe előállítása (nem igényel telepített .NET-et):
+Produces a self-contained, single-file executable (no .NET installation required on the
+target machine):
 
 ```
 dotnet publish src/WinTranslate/WinTranslate.csproj -c Release
 ```
 
-Az eredmény: `src/WinTranslate/bin/Release/net8.0-windows/win-x64/publish/WinTranslate.exe`
+Output: `src/WinTranslate/bin/Release/net8.0-windows/win-x64/publish/WinTranslate.exe`
 
-## Követelmények
+## Requirements
 
 - Windows 10/11 (win-x64)
-- .NET 8 SDK a forrásból történő buildeléshez
+- .NET 8 SDK to build from source
