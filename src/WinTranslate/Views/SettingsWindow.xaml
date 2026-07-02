@@ -1,0 +1,38 @@
+<Window x:Class="WinTranslate.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WinTranslate"
+        Width="380" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <StackPanel Margin="20">
+        <TextBlock x:Name="TitleText" FontSize="16" FontWeight="Bold" Margin="0,0,0,16" />
+
+        <TextBlock x:Name="BackendLabel" Margin="0,0,0,4" />
+        <ComboBox x:Name="BackendCombo" Margin="0,0,0,14">
+            <ComboBoxItem Content="Google" />
+            <ComboBoxItem Content="DeepL" />
+        </ComboBox>
+
+        <TextBlock x:Name="DeepLKeyLabel" Margin="0,0,0,4" />
+        <TextBox x:Name="DeepLKeyBox" Margin="0,0,0,14" />
+
+        <TextBlock x:Name="UiLanguageLabel" Margin="0,0,0,4" />
+        <ComboBox x:Name="UiLanguageCombo" Margin="0,0,0,14">
+            <ComboBoxItem Content="Magyar" Tag="hu" />
+            <ComboBoxItem Content="English" Tag="en" />
+        </ComboBox>
+
+        <CheckBox x:Name="PasteOnEnterCheck" Margin="0,0,0,6" />
+
+        <TextBlock x:Name="HotkeyLabel" Foreground="#6E6E6E" FontSize="11" Margin="0,0,0,10" />
+
+        <Button x:Name="TestButton" HorizontalAlignment="Left" Margin="0,0,0,6" Click="OnTestClick" />
+        <TextBlock x:Name="TestResultText" TextWrapping="Wrap" FontSize="11" Margin="0,0,0,18" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="CancelButton" Width="90" Margin="0,0,8,0" Click="OnCancelClick" />
+            <Button x:Name="SaveButton" Width="90" Style="{StaticResource AccentButton}" Click="OnSaveClick" />
+        </StackPanel>
+    </StackPanel>
+</Window>
